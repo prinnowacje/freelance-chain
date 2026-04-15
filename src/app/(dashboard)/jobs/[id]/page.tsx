@@ -8,6 +8,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { jobCategories } from '@/lib/validations/job';
+import { ReputationBadge } from '@/components/reviews';
 
 interface Milestone {
   id: string;
@@ -165,6 +166,28 @@ export default function JobDetailPage() {
         </CardHeader>
         <CardContent>
           <p className="text-primary whitespace-pre-wrap">{job.description}</p>
+        </CardContent>
+      </Card>
+
+      {/* Client info */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-sm">Klient</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                <span className="text-accent font-bold">K</span>
+              </div>
+              <div>
+                <p className="font-medium text-primary">
+                  {job.clientId.slice(0, 6)}...{job.clientId.slice(-4)}
+                </p>
+                <ReputationBadge userId={job.clientId} size="sm" />
+              </div>
+            </div>
+          </div>
         </CardContent>
       </Card>
 

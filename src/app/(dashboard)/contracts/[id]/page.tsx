@@ -15,6 +15,7 @@ import {
   getMilestoneStatusColor,
 } from '@/lib/contracts/types';
 import { MessageThread } from '@/components/contracts';
+import { ReviewForm } from '@/components/reviews';
 
 interface ContractMilestone {
   id: string;
@@ -351,6 +352,20 @@ export default function ContractDetailPage() {
         <MessageThread
           contractId={contract.id}
           currentUserId={userId}
+        />
+      )}
+
+      {/* Review section - show for completed contracts */}
+      {contract.status === ContractStatus.Completed && userId && (
+        <ReviewForm
+          contractId={contract.id}
+          revieweeName={isClient
+            ? `${contract.freelancerId.slice(0, 6)}...${contract.freelancerId.slice(-4)}`
+            : `${contract.clientId.slice(0, 6)}...${contract.clientId.slice(-4)}`
+          }
+          onSuccess={() => {
+            // Could refresh contract or show success message
+          }}
         />
       )}
     </div>
