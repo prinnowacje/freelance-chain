@@ -17,7 +17,7 @@
     "pages:deploy": "npm run pages:build && npx wrangler pages deploy .vercel/output/static --project-name=freelance-chain"
   },
   "dependencies": {
-    "next": "^14.3.0",
+    "next": "14.2.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "@cloudflare/next-on-pages": "^1.13.16",
@@ -53,6 +53,8 @@
     "@testing-library/react": "^15.0.7",
     "jsdom": "^24.0.0",
     "eslint": "^8.57.0",
-    "eslint-config-next": "^14.3.0"
+    "eslint-config-next": "14.2.3",
+    "@testing-library/jest-dom": "^6.4.5",
+    "@testing-library/user-event": "^14.5.2"
   }
 }
