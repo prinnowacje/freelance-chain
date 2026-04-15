@@ -14,6 +14,7 @@ import {
   getMilestoneStatusLabel,
   getMilestoneStatusColor,
 } from '@/lib/contracts/types';
+import { MessageThread } from '@/components/contracts';
 
 interface ContractMilestone {
   id: string;
@@ -343,6 +344,14 @@ export default function ContractDetailPage() {
             </div>
           </CardContent>
         </Card>
+      )}
+
+      {/* Messages */}
+      {userId && (
+        <MessageThread
+          contractId={contract.id}
+          currentUserId={userId}
+        />
       )}
     </div>
   );

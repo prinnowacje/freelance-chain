@@ -113,6 +113,28 @@ export const messages = sqliteTable('messages', {
   content: text('content'),
   fileUrl: text('file_url'),
   createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
+  readAt: integer('read_at', { mode: 'timestamp' }),
+});
+
+export const NotificationType = {
+  NEW_MESSAGE: 'new_message',
+  CONTRACT_CREATED: 'contract_created',
+  MILESTONE_FUNDED: 'milestone_funded',
+  MILESTONE_SUBMITTED: 'milestone_submitted',
+  MILESTONE_RELEASED: 'milestone_released',
+  APPLICATION_RECEIVED: 'application_received',
+  APPLICATION_ACCEPTED: 'application_accepted',
+} as const;
+
+export const notifications = sqliteTable('notifications', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').references(() => users.id),
+  type: text('type').notNull(),
+  title: text('title').notNull(),
+  message: text('message'),
+  link: text('link'),
+  read: integer('read').default(0),
+  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
 });
 
 export const reviews = sqliteTable('reviews', {
@@ -133,3 +155,7 @@ export type Job = typeof jobs.$inferSelect;
 export type NewJob = typeof jobs.$inferInsert;
 export type Contract = typeof contracts.$inferSelect;
 export type NewContract = typeof contracts.$inferInsert;
+export type Message = typeof messages.$inferSelect;
+export type NewMessage = typeof messages.$inferInsert;
+export type Notification = typeof notifications.$inferSelect;
+export type NewNotification = typeof notifications.$inferInsert;
